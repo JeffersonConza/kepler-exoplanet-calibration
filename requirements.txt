@@ -1,0 +1,9 @@
+# Analysis and predictions
+numpy
+pandas
+matplotlib
+# Writeup PDF, thumbnail and video slides
+reportlab
+pillow
+# Video narration (also needs ffmpeg installed on the system)
+edge-tts

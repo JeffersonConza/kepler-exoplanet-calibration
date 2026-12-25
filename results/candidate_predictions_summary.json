@@ -1,0 +1,68 @@
+{
+  "frozen_on": "2026-12-24",
+  "model": "full_5feat logistic regression from results/metrics.json (not refit)",
+  "thresholds": {
+    "discard_if_p_at_most": 0.2,
+    "point_telescope_if_p_at_least": 0.8
+  },
+  "candidates_in_table": 1977,
+  "candidates_invalid_features_excluded": 105,
+  "candidates_predicted": 1872,
+  "expected_confirmed_total": 857.5,
+  "expected_confirmed_sd_if_independent": 19.4,
+  "expected_confirmed_share": 0.458,
+  "train_confirmed_rate": 0.3785,
+  "zones": {
+    "discard": {
+      "count": 267,
+      "expected_confirmed": 19.3,
+      "mean_p": 0.0724
+    },
+    "dont_know": {
+      "count": 1534,
+      "expected_confirmed": 777.9,
+      "mean_p": 0.5071
+    },
+    "point_telescope": {
+      "count": 71,
+      "expected_confirmed": 60.2,
+      "mean_p": 0.8482
+    }
+  },
+  "p_histogram_10pct_bins": [
+    181,
+    86,
+    171,
+    218,
+    331,
+    370,
+    283,
+    161,
+    64,
+    7
+  ],
+  "feature_medians_train_vs_candidates": {
+    "koi_period": {
+      "train_median": 7.718,
+      "candidate_median": 18.379
+    },
+    "koi_duration": {
+      "train_median": 3.851,
+      "candidate_median": 3.616
+    },
+    "koi_depth": {
+      "train_median": 505.0,
+      "candidate_median": 242.0
+    },
+    "koi_prad": {
+      "train_median": 2.61,
+      "candidate_median": 1.74
+    },
+    "koi_model_snr": {
+      "train_median": 31.1,
+      "candidate_median": 11.0
+    }
+  },
+  "csv_file": "results/candidate_predictions.csv",
+  "csv_sha256": "3d7a8a3476c851622bdf9a0713a901b8a0788022d7f8a3a0cbe2de21fe2b5240"
+}

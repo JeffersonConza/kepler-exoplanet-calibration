@@ -1,0 +1,361 @@
+{
+  "data": {
+    "raw_total": 9564,
+    "disposition_counts": {
+      "FALSE POSITIVE": 4839,
+      "CONFIRMED": 2748,
+      "CANDIDATE": 1977
+    },
+    "candidates_excluded": 1977,
+    "invalid_feature_rows_excluded": 260,
+    "clean_total": 7327,
+    "clean_confirmed": 2746,
+    "clean_false_positive": 4581,
+    "clean_unique_stars": 6424,
+    "train_rows": 5862,
+    "train_stars": 5139,
+    "train_confirmed": 2219,
+    "train_confirmed_rate": 0.3785397475264415,
+    "test_rows": 1465,
+    "test_stars": 1285,
+    "test_confirmed": 527,
+    "test_confirmed_rate": 0.3597269624573379,
+    "majority_class": "FALSE POSITIVE",
+    "seed": 2026
+  },
+  "standardization": {
+    "koi_period": {
+      "mean_log10": 0.9636533305029765,
+      "std_log10": 0.7884382906922085
+    },
+    "koi_duration": {
+      "mean_log10": 0.6144971513537556,
+      "std_log10": 0.3305436807072575
+    },
+    "koi_depth": {
+      "mean_log10": 3.0010125971984114,
+      "std_log10": 1.0794174432210846
+    },
+    "koi_prad": {
+      "mean_log10": 0.7194343340787326,
+      "std_log10": 0.7272395692217192
+    },
+    "koi_model_snr": {
+      "mean_log10": 1.713488063088731,
+      "std_log10": 0.7302112212312607
+    }
+  },
+  "models": {
+    "baseline": {
+      "p_train": 0.3785397475264415,
+      "train_score": -0.28808695799748224,
+      "test_score": -0.28403653021082254,
+      "test_accuracy": 0.6402730375426621
+    },
+    "simple_2feat": {
+      "features": [
+        "koi_prad",
+        "koi_model_snr"
+      ],
+      "intercept": -0.8012685328918835,
+      "parameters": {
+        "koi_prad": -2.038051280685434,
+        "koi_model_snr": 0.9890034143676703
+      },
+      "final_grad_norm": 9.32497552323663e-16,
+      "train_score": -0.23462264676169656,
+      "test_score": -0.24374277140567285,
+      "test_accuracy": 0.6273037542662117,
+      "calibration": {
+        "bins": [
+          {
+            "bin": "0-10%",
+            "lo": 0.0,
+            "hi": 0.1,
+            "count": 272,
+            "mean_pred": 0.04803505144797375,
+            "obs_rate": 0.011029411764705883,
+            "abs_gap": 0.037005639683267866,
+            "signed_pred_minus_obs": 0.037005639683267866,
+            "status": "underconfident"
+          },
+          {
+            "bin": "10-20%",
+            "lo": 0.1,
+            "hi": 0.2,
+            "count": 147,
+            "mean_pred": 0.1445120338039786,
+            "obs_rate": 0.034013605442176874,
+            "abs_gap": 0.11049842836180171,
+            "signed_pred_minus_obs": 0.11049842836180171,
+            "status": "underconfident"
+          },
+          {
+            "bin": "20-30%",
+            "lo": 0.2,
+            "hi": 0.30000000000000004,
+            "count": 107,
+            "mean_pred": 0.24839001436057362,
+            "obs_rate": 0.1588785046728972,
+            "abs_gap": 0.08951150968767643,
+            "signed_pred_minus_obs": 0.08951150968767643,
+            "status": "underconfident"
+          },
+          {
+            "bin": "30-40%",
+            "lo": 0.30000000000000004,
+            "hi": 0.4,
+            "count": 183,
+            "mean_pred": 0.3576764709140033,
+            "obs_rate": 0.4918032786885246,
+            "abs_gap": 0.1341268077745213,
+            "signed_pred_minus_obs": -0.1341268077745213,
+            "status": "overconfident"
+          },
+          {
+            "bin": "40-50%",
+            "lo": 0.4,
+            "hi": 0.5,
+            "count": 223,
+            "mean_pred": 0.4514741884345617,
+            "obs_rate": 0.695067264573991,
+            "abs_gap": 0.24359307613942932,
+            "signed_pred_minus_obs": -0.24359307613942932,
+            "status": "overconfident"
+          },
+          {
+            "bin": "50-60%",
+            "lo": 0.5,
+            "hi": 0.6000000000000001,
+            "count": 259,
+            "mean_pred": 0.5498310119801426,
+            "obs_rate": 0.5984555984555985,
+            "abs_gap": 0.04862458647545587,
+            "signed_pred_minus_obs": -0.04862458647545587,
+            "status": "underconfident"
+          },
+          {
+            "bin": "60-70%",
+            "lo": 0.6000000000000001,
+            "hi": 0.7000000000000001,
+            "count": 186,
+            "mean_pred": 0.6477741124110716,
+            "obs_rate": 0.3924731182795699,
+            "abs_gap": 0.25530099413150176,
+            "signed_pred_minus_obs": 0.25530099413150176,
+            "status": "overconfident"
+          },
+          {
+            "bin": "70-80%",
+            "lo": 0.7000000000000001,
+            "hi": 0.8,
+            "count": 75,
+            "mean_pred": 0.7366402526939081,
+            "obs_rate": 0.3466666666666667,
+            "abs_gap": 0.3899735860272414,
+            "signed_pred_minus_obs": 0.3899735860272414,
+            "status": "overconfident"
+          },
+          {
+            "bin": "80-90%",
+            "lo": 0.8,
+            "hi": 0.9,
+            "count": 12,
+            "mean_pred": 0.8457895550317573,
+            "obs_rate": 0.25,
+            "abs_gap": 0.5957895550317573,
+            "signed_pred_minus_obs": 0.5957895550317573,
+            "status": "overconfident"
+          },
+          {
+            "bin": "90-100%",
+            "lo": 0.9,
+            "hi": 1.0,
+            "count": 1,
+            "mean_pred": 0.9199717254476547,
+            "obs_rate": 0.0,
+            "abs_gap": 0.9199717254476547,
+            "signed_pred_minus_obs": 0.9199717254476547,
+            "status": "overconfident"
+          }
+        ],
+        "average_gap_weighted": 0.1448124330682044,
+        "average_gap_unweighted": 0.28243959087603077
+      }
+    },
+    "full_5feat": {
+      "features": [
+        "koi_period",
+        "koi_duration",
+        "koi_depth",
+        "koi_prad",
+        "koi_model_snr"
+      ],
+      "intercept": -1.135403063081697,
+      "parameters": {
+        "koi_period": 1.231877361594277,
+        "koi_duration": -0.8419104018492395,
+        "koi_depth": -0.4233316970015824,
+        "koi_prad": -2.6864181937129676,
+        "koi_model_snr": 1.9450633134378426
+      },
+      "final_grad_norm": 8.629981336571465e-12,
+      "train_score": -0.21105115090224516,
+      "test_score": -0.21733263748642054,
+      "test_accuracy": 0.7180887372013652,
+      "test_accuracy_ci95": [
+        0.6948805460750853,
+        0.7419795221843003
+      ],
+      "test_score_ci95": [
+        -0.22761575458262476,
+        -0.20691080352390984
+      ],
+      "avg_gap_ci95": [
+        0.022954547777246825,
+        0.053474427396409556
+      ],
+      "calibration": {
+        "bins": [
+          {
+            "bin": "0-10%",
+            "lo": 0.0,
+            "hi": 0.1,
+            "count": 366,
+            "mean_pred": 0.02492748292552759,
+            "obs_rate": 0.0273224043715847,
+            "abs_gap": 0.002394921446057109,
+            "signed_pred_minus_obs": -0.002394921446057109,
+            "status": "calibrated"
+          },
+          {
+            "bin": "10-20%",
+            "lo": 0.1,
+            "hi": 0.2,
+            "count": 89,
+            "mean_pred": 0.14868692032526792,
+            "obs_rate": 0.07865168539325842,
+            "abs_gap": 0.0700352349320095,
+            "signed_pred_minus_obs": 0.0700352349320095,
+            "status": "underconfident"
+          },
+          {
+            "bin": "20-30%",
+            "lo": 0.2,
+            "hi": 0.30000000000000004,
+            "count": 98,
+            "mean_pred": 0.25341266095288206,
+            "obs_rate": 0.24489795918367346,
+            "abs_gap": 0.008514701769208599,
+            "signed_pred_minus_obs": 0.008514701769208599,
+            "status": "calibrated"
+          },
+          {
+            "bin": "30-40%",
+            "lo": 0.30000000000000004,
+            "hi": 0.4,
+            "count": 149,
+            "mean_pred": 0.3515118116717852,
+            "obs_rate": 0.3691275167785235,
+            "abs_gap": 0.017615705106738322,
+            "signed_pred_minus_obs": -0.017615705106738322,
+            "status": "calibrated"
+          },
+          {
+            "bin": "40-50%",
+            "lo": 0.4,
+            "hi": 0.5,
+            "count": 175,
+            "mean_pred": 0.45089041410382247,
+            "obs_rate": 0.45714285714285713,
+            "abs_gap": 0.006252443039034661,
+            "signed_pred_minus_obs": -0.006252443039034661,
+            "status": "calibrated"
+          },
+          {
+            "bin": "50-60%",
+            "lo": 0.5,
+            "hi": 0.6000000000000001,
+            "count": 252,
+            "mean_pred": 0.5523788331013588,
+            "obs_rate": 0.5357142857142857,
+            "abs_gap": 0.016664547387073125,
+            "signed_pred_minus_obs": 0.016664547387073125,
+            "status": "calibrated"
+          },
+          {
+            "bin": "60-70%",
+            "lo": 0.6000000000000001,
+            "hi": 0.7000000000000001,
+            "count": 170,
+            "mean_pred": 0.6447651919168293,
+            "obs_rate": 0.611764705882353,
+            "abs_gap": 0.03300048603447636,
+            "signed_pred_minus_obs": 0.03300048603447636,
+            "status": "overconfident"
+          },
+          {
+            "bin": "70-80%",
+            "lo": 0.7000000000000001,
+            "hi": 0.8,
+            "count": 113,
+            "mean_pred": 0.7444839838225125,
+            "obs_rate": 0.6371681415929203,
+            "abs_gap": 0.10731584222959212,
+            "signed_pred_minus_obs": 0.10731584222959212,
+            "status": "overconfident"
+          },
+          {
+            "bin": "80-90%",
+            "lo": 0.8,
+            "hi": 0.9,
+            "count": 44,
+            "mean_pred": 0.8306278893925936,
+            "obs_rate": 0.7272727272727273,
+            "abs_gap": 0.10335516211986628,
+            "signed_pred_minus_obs": 0.10335516211986628,
+            "status": "overconfident"
+          },
+          {
+            "bin": "90-100%",
+            "lo": 0.9,
+            "hi": 1.0,
+            "count": 9,
+            "mean_pred": 0.9450470718717793,
+            "obs_rate": 0.8888888888888888,
+            "abs_gap": 0.05615818298289044,
+            "signed_pred_minus_obs": 0.05615818298289044,
+            "status": "overconfident"
+          }
+        ],
+        "average_gap_weighted": 0.026383839620334956,
+        "average_gap_unweighted": 0.04213072270469465
+      },
+      "policy": {
+        "thresholds": {
+          "low": 0.2,
+          "high": 0.8
+        },
+        "confirm_count": 53,
+        "confirm_share": 0.03617747440273038,
+        "confirm_precision": 0.7547169811320755,
+        "confirm_false_alarm_rate": 0.24528301886792447,
+        "abstain_count": 957,
+        "abstain_share": 0.6532423208191126,
+        "abstain_true_planet_rate": 0.49111807732497387,
+        "discard_count": 455,
+        "discard_share": 0.310580204778157,
+        "discard_missed_planet_rate": 0.03736263736263736,
+        "decided_accuracy": 0.9409448818897638,
+        "naive_050_accuracy": 0.7180887372013652,
+        "naive_050_false_alarm_rate": 0.40306122448979587
+      }
+    }
+  },
+  "prediction_check": {
+    "strongest_feature_actual": "koi_prad",
+    "strongest_param_value": -2.6864181937129676,
+    "predicted_strongest": "koi_prad",
+    "strongest_matched": true
+  }
+}
