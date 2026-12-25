@@ -12,6 +12,7 @@ instructors (Fall 2026), by **Jefferson Alfredo Conza-Fajardo**.
 - 📄 **Two-page writeup:** [`writeup/Kepler_Exoplanets_Calibration_Writeup.pdf`](writeup/Kepler_Exoplanets_Calibration_Writeup.pdf)
 - 🎬 **60-second video:** [`video/kepler_project_60s.mp4`](video/kepler_project_60s.mp4) (narrated with an AI voice)
 - 🔮 **Follow-up:** [frozen predictions for 1,872 unresolved candidates](CANDIDATE_PREDICTIONS.md), to be scored when NASA resolves them
+- 📊 **Monthly automatic check:** [`reports/candidate_status.md`](reports/candidate_status.md), updated on day 1 of each month by a GitHub workflow that downloads the current NASA table
 
 ## The question
 
@@ -62,7 +63,7 @@ once, at the end.
 | **5-feature** | **−0.217** | **71.8%** | **2.6%** |
 
 95% bootstrap intervals for the 5-feature model (1,000 resamples): accuracy
-69.5%–74.2%, score −0.228 to −0.207, average gap 2.3%–5.4%.
+69.5%–74.2%, score −0.228 to −0.207, average gap 2.3%–5.3%.
 
 **"I don't know" rule** (discard if P ≤ 0.20, point the telescope if P ≥ 0.80):
 wasted follow-up checks fall from 40.3% (deciding at 0.50) to 24.5%; the discard

@@ -1,0 +1,53 @@
+name: Check frozen candidate predictions
+
+# Once a month: download the current NASA Kepler table and score the
+# predictions frozen on 2026-12-24 against any candidate NASA has resolved.
+on:
+  schedule:
+    - cron: "17 12 1 * *" # day 1 of every month, 12:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install numpy pandas
+
+      - name: Download the current Kepler cumulative KOI table
+        run: |
+          curl -fsS --retry 3 --max-time 180 -o /tmp/kepler_now.csv \
+            "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepoi_name,koi_disposition+from+cumulative&format=csv"
+          # Stop if the archive answered with something unexpected.
+          head -1 /tmp/kepler_now.csv | grep -q "kepoi_name,koi_disposition"
+          test "$(wc -l < /tmp/kepler_now.csv)" -gt 9000
+
+      - name: Score the frozen predictions
+        run: python code/evaluate_candidates.py /tmp/kepler_now.csv --report reports/candidate_status.md
+
+      - name: Commit the results
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          if [ -n "$(git status --porcelain reports/candidate_status.md)" ]; then
+            cp reports/candidate_status.md "reports/history/$day.md"
+            msg="Candidate check $day: status changed"
+          else
+            msg="Candidate check $day: no change"
+          fi
+          # A small monthly commit also keeps GitHub from disabling this
+          # scheduled workflow after 60 days without activity.
+          echo "$day" > reports/last_checked.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git commit -m "$msg"
+          git push

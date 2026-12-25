@@ -55,6 +55,10 @@ being confirmed less often than 84.8%).
 
 ## How to check later
 
+A GitHub workflow (`.github/workflows/check-candidates.yml`) does this on day 1 of
+every month and writes the result to [`reports/candidate_status.md`](reports/candidate_status.md),
+keeping a dated copy in `reports/history/` whenever the status changes. To check by hand:
+
 1. Download a fresh copy of the Kepler cumulative KOI table from the NASA
    Exoplanet Archive (the URL is in `code/evaluate_candidates.py`).
 2. Run `python3 code/evaluate_candidates.py <new_table.csv>`.
