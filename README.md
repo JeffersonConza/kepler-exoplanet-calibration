@@ -3,6 +3,7 @@
 [![Test website](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/test-app.yml/badge.svg)](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/test-app.yml)
 [![Reproduce analysis](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/reproduce-analysis.yml/badge.svg)](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/reproduce-analysis.yml)
 [![Check frozen candidate predictions](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/check-candidates.yml/badge.svg)](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/check-candidates.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25624621.svg)](https://doi.org/10.5281/zenodo.25624621)
 
 **Calibrated probabilities on 7,327 real NASA Kepler objects, and when to say "I don't know".**
 
@@ -144,6 +145,9 @@ improve the website and the tooling; the analysis and its results are unchanged.
 ## How to cite
 
 See [`CITATION.cff`](CITATION.cff) (GitHub shows it as "Cite this repository").
+The project is archived on Zenodo: cite all versions with
+[10.5281/zenodo.25624621](https://doi.org/10.5281/zenodo.25624621), or this exact
+release (v1.0) with [10.5281/zenodo.25624622](https://doi.org/10.5281/zenodo.25624622).
 
 ## License
 

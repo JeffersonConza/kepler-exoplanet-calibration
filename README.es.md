@@ -1,10 +1,15 @@
 # ¿Puede una regresión logística cazar exoplanetas?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25624621.svg)](https://doi.org/10.5281/zenodo.25624621)
+
 **Probabilidades calibradas sobre 7.327 objetos reales de la misión Kepler de la NASA, y cuándo decir «no sé».**
 
 Proyecto final de *Probability for AI*, un curso gratuito en línea impartido por
 instructores de Stanford (otoño de 2026), por **Jefferson Alfredo Conza-Fajardo**.
 *English version: [`README.md`](README.md).*
+Archivado en Zenodo: para citar todas las versiones,
+[10.5281/zenodo.25624621](https://doi.org/10.5281/zenodo.25624621); para esta versión
+exacta (v1.0), [10.5281/zenodo.25624622](https://doi.org/10.5281/zenodo.25624622).
 
 - 🌐 **Demo interactiva:** <https://jeffersonconza.github.io/pai/kepler/?lang=es>
 - 📄 **Writeup de dos páginas (en inglés):** [`writeup/Kepler_Exoplanets_Calibration_Writeup.pdf`](writeup/Kepler_Exoplanets_Calibration_Writeup.pdf)

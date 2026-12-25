@@ -12,7 +12,15 @@ authors:
   - family-names: "Conza-Fajardo"
     given-names: "Jefferson Alfredo"
 version: "1.0"
-date-released: "2026-12-24"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25624621"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25624621"
+    description: "Concept DOI: all versions, always resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.25624622"
+    description: "DOI of version 1.0 (GitHub release v1.0)"
 license: MIT
 repository-code: "https://github.com/JeffersonConza/kepler-exoplanet-calibration"
 url: "https://jeffersonconza.github.io/pai/kepler/"
