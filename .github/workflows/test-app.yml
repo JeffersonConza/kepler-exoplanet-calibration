@@ -1,0 +1,52 @@
+name: Test website
+
+# Builds the React app and opens it in a headless browser (English and Spanish,
+# light and dark, desktop and phone) to check that it renders and responds.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "dev/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.js"
+      - "tests/smoke_test.py"
+      - ".github/workflows/test-app.yml"
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the website
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+
+      - name: Run the browser smoke test
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 --directory dist &
+          sleep 2
+          python tests/smoke_test.py http://127.0.0.1:8000/

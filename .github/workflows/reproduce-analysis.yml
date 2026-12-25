@@ -1,0 +1,42 @@
+name: Reproduce analysis
+
+# Re-runs code/kepler_analysis.py from the raw NASA table and checks that it
+# gives the same train/locked-test split and the same results/metrics.json.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "code/kepler_analysis.py"
+      - "data/**"
+      - "results/metrics.json"
+      - "requirements.txt"
+      - "tests/check_metrics.py"
+      - ".github/workflows/reproduce-analysis.yml"
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install the pinned analysis libraries
+        run: pip install numpy==2.5.2 pandas==3.0.6 matplotlib==3.11.1
+
+      - name: Re-run the analysis
+        run: |
+          cp results/metrics.json /tmp/metrics_committed.json
+          python code/kepler_analysis.py > /tmp/analysis.log
+
+      - name: Same split and same results
+        run: |
+          git diff --exit-code -- data/train.csv data/locked_test.csv
+          python tests/check_metrics.py /tmp/metrics_committed.json results/metrics.json
