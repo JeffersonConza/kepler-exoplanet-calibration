@@ -1,4 +1,4 @@
-// Mounts app/App.tsx for the local preview and the GitHub Pages build.
+// Mounts app/App.tsx for the local preview (npm run dev) and the build (npm run build).
 import {createRoot} from 'react-dom/client';
 import App from '../app/App';
 

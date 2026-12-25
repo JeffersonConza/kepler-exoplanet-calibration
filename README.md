@@ -88,7 +88,8 @@ pip install -r requirements.txt
 python3 code/kepler_analysis.py       # split, train, evaluate -> results/metrics.json + figures
 python3 code/predict_candidates.py    # frozen predictions for the CANDIDATE objects
 python3 code/export_app_data.py       # data for the website -> app/keplerData.json
-npm install && npm run dev            # website preview (React + Recharts); npm run build -> dist/
+npm install && npm run dev            # website preview (React + Recharts)
+npm run build && python3 code/collect_licenses.py   # dist/ + third-party license notices
 ```
 
 The writeup PDF (`code/build_writeup_pdf.py`), thumbnail (`code/make_thumbnail.py`)
@@ -103,8 +104,11 @@ wrote most of the code and drafts. Details in [`AI_USE.md`](AI_USE.md).
 
 ## License
 
-Code: [MIT](LICENSE). Writeup, figures, video and text: CC BY 4.0. Data: NASA
-Exoplanet Archive (public domain; please acknowledge the archive).
+Code: [MIT](LICENSE). Writeup, figures and text: CC BY 4.0. Video: shared for
+viewing only, not under CC BY, because its narration was generated with
+Microsoft Edge TTS. Data: NASA Exoplanet Archive (public domain; please
+acknowledge the archive). The website bundles open-source packages listed in
+`THIRD_PARTY_LICENSES.txt` (made by `code/collect_licenses.py`).
 
 *This research has made use of the NASA Exoplanet Archive, which is operated by
 the California Institute of Technology, under contract with the National
