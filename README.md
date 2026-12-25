@@ -1,14 +1,19 @@
 # Can Logistic Regression Hunt Exoplanets?
 
+[![Test website](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/test-app.yml/badge.svg)](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/test-app.yml)
+[![Reproduce analysis](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/reproduce-analysis.yml/badge.svg)](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/reproduce-analysis.yml)
+[![Check frozen candidate predictions](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/check-candidates.yml/badge.svg)](https://github.com/JeffersonConza/kepler-exoplanet-calibration/actions/workflows/check-candidates.yml)
+
 **Calibrated probabilities on 7,327 real NASA Kepler objects, and when to say "I don't know".**
 
 Final project for *Probability for AI*, a free online course taught by Stanford
 instructors (Fall 2026), by **Jefferson Alfredo Conza-Fajardo**.
+*Resumen en español: [`README.es.md`](README.es.md).*
 
 ![Thumbnail](thumbnail/kepler_thumbnail.png)
 
 - 🌐 **Interactive website:** <https://jeffersonconza.github.io/pai/kepler/>
-  (live simulator, calibration explorer and an adjustable "I don't know" rule)
+  (live simulator, calibration explorer and an adjustable "I don't know" rule; English and Spanish)
 - 📄 **Two-page writeup:** [`writeup/Kepler_Exoplanets_Calibration_Writeup.pdf`](writeup/Kepler_Exoplanets_Calibration_Writeup.pdf)
 - 🎬 **60-second video:** [`video/kepler_project_60s.mp4`](video/kepler_project_60s.mp4) (narrated with an AI voice)
 - 🔮 **Follow-up:** [frozen predictions for 1,872 unresolved candidates](CANDIDATE_PREDICTIONS.md), to be scored when NASA resolves them
@@ -89,8 +94,34 @@ pip install -r requirements.txt
 python3 code/kepler_analysis.py       # split, train, evaluate -> results/metrics.json + figures
 python3 code/predict_candidates.py    # frozen predictions for the CANDIDATE objects
 python3 code/export_app_data.py       # data for the website -> app/keplerData.json
-npm install && npm run dev            # website preview (React + Recharts)
+npm ci && npm run dev                 # website preview (React + Recharts; add ?lang=es for Spanish)
 npm run build && python3 code/collect_licenses.py   # dist/ + third-party license notices
+```
+
+Use one environment for the website: `node_modules` holds platform-specific
+build tools, so if you install it on Windows, build on Windows (and the same
+for Linux/WSL). If the build complains about a missing `@rollup/rollup-…`
+module, delete `node_modules` and run `npm ci` again in the environment you use.
+
+## Tests
+
+Three GitHub workflows keep the project honest:
+
+- **Test website** builds the app and opens it in headless Chromium (English and
+  Spanish, light and dark, phone size) to check that it renders and that the
+  sliders, presets and "I don't know" thresholds respond (`tests/smoke_test.py`).
+- **Reproduce analysis** re-runs `code/kepler_analysis.py` from the raw NASA table
+  and checks the same split and the same `results/metrics.json`
+  (`tests/check_metrics.py`).
+- **Check frozen candidate predictions** scores the frozen predictions every month.
+
+To run the website test locally:
+
+```bash
+npm run build
+python3 -m http.server 8000 --directory dist &
+python3 -m playwright install chromium
+python3 tests/smoke_test.py http://127.0.0.1:8000/
 ```
 
 The writeup PDF (`code/build_writeup_pdf.py`), thumbnail (`code/make_thumbnail.py`)
@@ -102,6 +133,17 @@ and video (`code/make_video_slides.py`, `code/generate_tts_audio.py`,
 I used Antigravity CLI and Claude Code. The question, the guess, the model
 comparison, the locked test split and the final review are mine; the AI tools
 wrote most of the code and drafts. Details in [`AI_USE.md`](AI_USE.md).
+
+## Version submitted to the course
+
+The git tag [`course-submission`](https://github.com/JeffersonConza/kepler-exoplanet-calibration/tree/course-submission)
+marks the first public commit: the writeup PDF, video, thumbnail and analysis
+as submitted to the course, plus the frozen candidate predictions. Later commits
+improve the website and the tooling; the analysis and its results are unchanged.
+
+## How to cite
+
+See [`CITATION.cff`](CITATION.cff) (GitHub shows it as "Cite this repository").
 
 ## License
 

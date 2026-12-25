@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Can Logistic Regression Hunt Exoplanets? Calibrated probabilities on NASA Kepler data"
+abstract: >-
+  Calibrated logistic regression on 7,327 NASA Kepler objects of interest, with a
+  star-grouped locked test set, an "I don't know" decision rule for telescope
+  follow-up, and frozen predictions for 1,872 unresolved candidates.
+  Final project for Probability for AI (free online course taught by Stanford
+  instructors, Fall 2026).
+type: software
+authors:
+  - family-names: "Conza-Fajardo"
+    given-names: "Jefferson Alfredo"
+version: "1.0"
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/JeffersonConza/kepler-exoplanet-calibration"
+url: "https://jeffersonconza.github.io/pai/kepler/"
+keywords:
+  - exoplanets
+  - Kepler
+  - logistic regression
+  - calibration
+  - probability

@@ -25,6 +25,8 @@ described honestly. This is a summary of the detailed log I kept while working.
   `en-US-BrianMultilingualNeural`) and assembly with `ffmpeg`. **The voice in
   the video is not my own.**
 - Built the React + Recharts website in `app/`.
+- Translated the website interface into Spanish (`app/App.tsx`, selected with
+  `?lang=es`), with Spanish number formatting.
 
 ## Claude Code
 
@@ -37,3 +39,11 @@ described honestly. This is a summary of the detailed log I kept while working.
   `CANDIDATE_PREDICTIONS.md`, the monthly GitHub Actions workflow
   (`.github/workflows/check-candidates.yml`), and packaged this public
   repository.
+- Adapted the website to the personal site's light/dark palette (`app/App.css`),
+  added the back link, the language switch, the page metadata and the script that
+  applies the saved theme and language before the first paint (`index.html`).
+- Reviewed the bilingual light/dark version of the website in a headless browser,
+  found that switching React for Preact broke every interactive part, went back to
+  React, gave the negative bars their own color and described them by direction.
+- Added the browser smoke test, the analysis reproducibility check, pinned
+  versions, `CITATION.cff` and the Spanish summary `README.es.md`.
