@@ -34,4 +34,6 @@ described honestly. This is a summary of the detailed log I kept while working.
 - Checked the course rules: text size in the PDF, and accessibility on the
   website (text size, contrast, labels, keyboard use).
 - Wrote `code/predict_candidates.py` and `code/evaluate_candidates.py`,
-  `CANDIDATE_PREDICTIONS.md`, and packaged this public repository.
+  `CANDIDATE_PREDICTIONS.md`, the monthly GitHub Actions workflow
+  (`.github/workflows/check-candidates.yml`), and packaged this public
+  repository.

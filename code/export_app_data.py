@@ -106,7 +106,7 @@ def main() -> None:
     presets = [
         fmt_preset("super_earth", "Super-Earth Planet", "Small radius, steady transit", p_earth),
         fmt_preset("confident_planet", "High-Confidence Planet", "Small radius, brief crisp dip", p_high),
-        fmt_preset("giant_fp", "Giant False Positive", "Huge radius flags eclipsing binary", p_giant),
+        fmt_preset("giant_fp", "Giant False Positive", "Huge radius, typical of eclipsing binaries", p_giant),
         fmt_preset("idk_case", "Borderline Mystery", "Stays in \"I don't know\" zone", p_ambig),
     ]
 
