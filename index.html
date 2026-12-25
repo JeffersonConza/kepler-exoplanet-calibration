@@ -4,6 +4,40 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Can Logistic Regression Hunt Exoplanets? · Kepler calibration</title>
+    <meta
+      name="description"
+      content="Interactive demo: calibrated logistic regression on 7,327 real NASA Kepler objects, with an “I don’t know” zone that saves telescope time. Final project for Probability for AI."
+    />
+    <meta name="author" content="Jefferson Conza" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Can Logistic Regression Hunt Exoplanets?" />
+    <meta
+      property="og:description"
+      content="Calibrated logistic regression on real NASA Kepler data, with an interactive calibration curve and an “I don’t know” rule."
+    />
+    <meta property="og:url" content="https://jeffersonconza.github.io/pai/kepler/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="https://jeffersonconza.github.io/favicon-sub.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://jeffersonconza.github.io/favicon-sub-32x32.png" />
+    <!--
+      Before first paint: theme (the site's saved choice under localStorage "theme", else the system
+      preference) and language (?lang=es|en), so the page never flashes the wrong colors or language.
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = null;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch (e) {}
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          if (new URLSearchParams(window.location.search).get('lang') === 'es') {
+            document.documentElement.lang = 'es';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
